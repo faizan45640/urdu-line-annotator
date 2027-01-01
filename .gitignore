@@ -1,0 +1,27 @@
+# Ignore personal / assigned datasets & generated outputs
+Book*/
+Dataset/
+dataset/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+*.docx
+*.csv
+*.jsonl
+
+# Keep example files if added later
+!examples/*.csv
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

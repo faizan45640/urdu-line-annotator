@@ -1,0 +1,4 @@
+book,page,line_number,region,text,line_image_filename,line_image,page_image,top,bottom,left,right,reviewed,typed_by,reviewed_by,notes
+Book042_sample,1,1,header,مثال عنوان,Book042_sample_p001_l001.png,Dataset/Book042_sample/lines/page001/Book042_sample_p001_l001.png,Book042_sample/Book042_sample_page01.jpg,12,180,140,820,True,member1,member2,
+Book042_sample,1,2,page_number,۱,Book042_sample_p001_l002.png,Dataset/Book042_sample/lines/page001/Book042_sample_p001_l002.png,Book042_sample/Book042_sample_page01.jpg,80,190,1080,1220,True,member1,member2,
+Book042_sample,1,3,body,یہ ایک نمونہ سطر ہے۔,Book042_sample_p001_l003.png,Dataset/Book042_sample/lines/page001/Book042_sample_p001_l003.png,Book042_sample/Book042_sample_page01.jpg,240,390,120,2130,False,member1,,
