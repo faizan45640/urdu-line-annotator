@@ -15,10 +15,19 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+AERAB_RE = re.compile(r"[\u064b-\u0652\u0670]")
+
+
+def strip_aerab(text: str) -> str:
+    """Remove Urdu diacritics (aerab) while keeping base letters & NFC hamza forms."""
+    return AERAB_RE.sub("", unicodedata.normalize("NFC", text))
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
@@ -65,9 +74,20 @@ def compute_cer_wer(records: List[Dict], double_checks: Dict[Tuple[int, int], Di
                 pairs.append((ref, hyp))
 
     if not pairs:
-        return {"count": 0, "cer": None, "wer": None, "char_edits": 0, "char_total": 0, "word_edits": 0, "word_total": 0}
+        return {
+            "count": 0,
+            "cer": None,
+            "wer": None,
+            "cer_no_aerab": None,
+            "wer_no_aerab": None,
+            "char_edits": 0,
+            "char_total": 0,
+            "word_edits": 0,
+            "word_total": 0,
+        }
 
     char_edits = char_total = word_edits = word_total = 0
+    c_edits_na = c_total_na = w_edits_na = w_total_na = 0
     for ref, hyp in pairs:
         char_edits += levenshtein(list(ref), list(hyp))
         char_total += max(len(ref), 1)
@@ -75,10 +95,19 @@ def compute_cer_wer(records: List[Dict], double_checks: Dict[Tuple[int, int], Di
         word_edits += levenshtein(rw, hw)
         word_total += max(len(rw), 1)
 
+        ref_na, hyp_na = strip_aerab(ref), strip_aerab(hyp)
+        c_edits_na += levenshtein(list(ref_na), list(hyp_na))
+        c_total_na += max(len(ref_na), 1)
+        rw_na, hw_na = ref_na.split(), hyp_na.split()
+        w_edits_na += levenshtein(rw_na, hw_na)
+        w_total_na += max(len(rw_na), 1)
+
     return {
         "count": len(pairs),
         "cer": round(char_edits / char_total * 100, 2) if char_total else 0.0,
         "wer": round(word_edits / word_total * 100, 2) if word_total else 0.0,
+        "cer_no_aerab": round(c_edits_na / c_total_na * 100, 2) if c_total_na else 0.0,
+        "wer_no_aerab": round(w_edits_na / w_total_na * 100, 2) if w_total_na else 0.0,
         "char_edits": char_edits,
         "char_total": char_total,
         "word_edits": word_edits,
@@ -266,8 +295,10 @@ def export_aligned_docx(records: List[Dict], metrics: Dict, book_name: str, out_
         ("Lines Typed", f"{typed} / {total} ({(typed / total * 100):.1f}%)" if total else "0"),
         ("Lines Proofread / Reviewed", f"{reviewed} / {total} ({(reviewed / total * 100):.1f}%)" if total else "0"),
         ("Double-Checked Sample Lines", str(metrics["count"])),
-        ("CER (Character Error Rate)", f"{metrics['cer']:.2f}%" if metrics["cer"] is not None else "Pending double-check sample"),
-        ("WER (Word Error Rate)", f"{metrics['wer']:.2f}%" if metrics["wer"] is not None else "Pending double-check sample"),
+        ("CER (Exact, with aerab)", f"{metrics['cer']:.2f}%" if metrics["cer"] is not None else "Pending double-check sample"),
+        ("WER (Exact, with aerab)", f"{metrics['wer']:.2f}%" if metrics["wer"] is not None else "Pending double-check sample"),
+        ("CER (Base letters, aerab stripped)", f"{metrics['cer_no_aerab']:.2f}%" if metrics.get("cer_no_aerab") is not None else "Pending double-check sample"),
+        ("WER (Base letters, aerab stripped)", f"{metrics['wer_no_aerab']:.2f}%" if metrics.get("wer_no_aerab") is not None else "Pending double-check sample"),
     ]
     stbl = doc.add_table(rows=len(summary_rows), cols=2)
     stbl.alignment = WD_TABLE_ALIGNMENT.CENTER

@@ -204,6 +204,9 @@ const BAD_CHARS = [
   ['\u0647', '\u06c1', 'Arabic ه → Urdu ہ'],
   ['\u0629', '\u06c3', 'Arabic ة → Urdu ۃ'],
   ['\u0649', '\u06cc', 'Alef Maqsura ى → Urdu ی'],
+  ['\u06c0', '\u06c2', 'Persian ۀ → Urdu ۂ'],
+  ['\u06c1\u0654', '\u06c2', 'Decomposed ۂ → NFC ۂ'],
+  ['\u0648\u0654', '\u0624', 'Decomposed ؤ → NFC ؤ'],
 ];
 
 function toast(msg, isErr=false) {
@@ -530,8 +533,10 @@ async function renderDoubleCheck() {
   const m = await mRes.json();
   document.getElementById('metricsGrid').innerHTML = `
     <div class="metric"><div class="val">${m.count}</div><div class="lbl">Double-Checked Lines</div></div>
-    <div class="metric"><div class="val">${m.cer!==null ? m.cer+'%' : '—'}</div><div class="lbl">CER (Char Error Rate)</div></div>
-    <div class="metric"><div class="val">${m.wer!==null ? m.wer+'%' : '—'}</div><div class="lbl">WER (Word Error Rate)</div></div>
+    <div class="metric"><div class="val">${m.cer!==null ? m.cer+'%' : '—'}</div><div class="lbl">CER (with aerab)</div></div>
+    <div class="metric"><div class="val">${m.wer!==null ? m.wer+'%' : '—'}</div><div class="lbl">WER (with aerab)</div></div>
+    <div class="metric"><div class="val">${m.cer_no_aerab!==null && m.cer_no_aerab!==undefined ? m.cer_no_aerab+'%' : '—'}</div><div class="lbl">CER (without aerab)</div></div>
+    <div class="metric"><div class="val">${m.wer_no_aerab!==null && m.wer_no_aerab!==undefined ? m.wer_no_aerab+'%' : '—'}</div><div class="lbl">WER (without aerab)</div></div>
   `;
   const box = document.getElementById('checkContainer');
   const ts = Date.now();

@@ -3,9 +3,9 @@
 A lightweight, **plug-and-play** toolkit for turning scanned Urdu Nastaliq book pages into a line-aligned NLP/IR dataset — complete with:
 - Automatic **border detection**, **deskewing**, and **line segmentation** (no OpenCV required!)
 - Local **web UI** (`http://localhost:8765`) for:
-  1. **Type & Proofread** — cropped line image directly above an RTL Urdu box, with live **Arabic-to-Urdu Unicode warnings** (`ي`/`ك`/`ة`/`ه` → `ی`/`ک`/`ۃ`/`ہ`)
+  1. **Type & Proofread** — cropped line image directly above an RTL Urdu box, with live **Urdu Unicode & NFC warnings** (`ي`/`ك`/`ة`/`ه`/`ۀ`/`ۂ`/`ؤ` → canonical Urdu)
   2. **Adjust Line Cuts** — drag **all 4 edges** (top/bottom/left/right) of any box, add/delete boxes, adjust vertical padding, and re-crop PNGs on the fly
-  3. **Blind Double-Check (CER/WER)** — second-pass typing with automatic Levenshtein **CER & WER** calculation
+  3. **Blind Double-Check (Dual CER/WER)** — second-pass typing with automatic Levenshtein **CER & WER** (both **with aerab** and **without aerab**, following CLE evaluation practice)
 - One-click **export** to:
   - `metadata.jsonl` (master dataset for indexing/IR)
   - `metadata.csv` (UTF-8 with BOM for Excel, includes `top, bottom, left, right` pixel coords & `line_image_filename`)
