@@ -412,7 +412,14 @@ async function savePageLines() {
 
 /* ---------- SEGMENTER ---------- */
 function renderSegmenter() {
-  if (!currentLayout) return;
+  const overlay = document.getElementById('segOverlay');
+  const list = document.getElementById('segList');
+  if (!currentLayout) {
+    document.getElementById('segImg').removeAttribute('src');
+    overlay.innerHTML = '';
+    list.innerHTML = '<div style="color:var(--muted);padding:10px;">No full-page scan attached for this page (imported from CSV). Use <b>Tab 1 (Type & Proofread)</b> and <b>Tab 3 (Double-Check)</b> directly.</div>';
+    return;
+  }
   document.getElementById('padTop').value = currentLayout.pad_top ?? 16;
   document.getElementById('padBot').value = currentLayout.pad_bottom ?? 18;
   const img = document.getElementById('segImg');

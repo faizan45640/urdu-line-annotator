@@ -64,8 +64,22 @@ On first run, it automatically preprocesses, deskews, segments all pages, saves 
 | Script | Command |
 |---|---|
 | Segment / re-segment | `python3 tools/preprocess_and_segment.py --book MyBook [--out Dataset/MyBook] [--overwrite]` |
+| Import existing CSV | `python3 tools/import_csv.py path/to/sheet.csv [--images-dir path/to/images] [--book MyBook]` |
 | Launch web UI | `python3 tools/annotator_server.py --book MyBook [--out Dataset/MyBook] [--port 8765]` |
 | Export CSV & DOCX | `python3 tools/export_dataset.py --book MyBook [--out Dataset/MyBook]` |
+
+### Already have an Excel / CSV file with cropped line images?
+1. In Excel/Google Sheets, **Save As → CSV UTF-8**.
+2. Run:
+   ```bash
+   python3 tools/import_csv.py path/to/your_file.csv --images-dir path/to/folder_containing_line_images
+   ```
+   *(Auto-maps headers like `book_name`, `file_page`, `printed_page`, `line_no`, `line_image`, `text (type here)`, `typed_by`, `checked_by`.)*
+3. Open it in the verification UI:
+   ```bash
+   python3 tools/annotator_server.py --out Dataset/<ImportedBookName>
+   ```
+4. Visually proofread every line in **Tab 1**, check aerab & Urdu Unicode warnings, tick **Rev**, run **Tab 3 (Double-Check)** on ~20% for CER/WER, and click **Export CSV & DOCX**!
 
 *(Re-running `preprocess_and_segment.py` without `--overwrite` preserves all text and review statuses you've already typed.)*
 

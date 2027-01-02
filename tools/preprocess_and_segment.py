@@ -45,11 +45,43 @@ def discover_book_folders(root: Path = ROOT) -> List[Path]:
 
 def resolve_paths(book: Optional[str] = None, out: Optional[str] = None) -> Dict[str, Path]:
     """Resolve source book folder and dataset output directories cleanly."""
+    # Allow opening an already-imported Dataset/<slug> directly via --out without a raw book folder
+    if out and not book:
+        dataset_dir = Path(out)
+        if not dataset_dir.is_absolute():
+            dataset_dir = (ROOT / dataset_dir).resolve()
+        meta_file = dataset_dir / "metadata.jsonl"
+        book_name = dataset_dir.name
+        if meta_file.exists():
+            first = meta_file.read_text(encoding="utf-8").splitlines()
+            if first:
+                try:
+                    book_name = json.loads(first[0]).get("book") or book_name
+                except json.JSONDecodeError:
+                    pass
+        return {
+            "book_name": book_name,
+            "src_dir": dataset_dir,
+            "dataset_dir": dataset_dir,
+            "pages_dir": dataset_dir / "pages",
+            "lines_dir": dataset_dir / "lines",
+            "layout_dir": dataset_dir / "layout",
+            "meta_path": meta_file,
+            "csv_path": dataset_dir / "metadata.csv",
+            "double_check_path": dataset_dir / "double_check_sample.jsonl",
+            "typed_docx_path": dataset_dir / f"{book_name}_Typed.docx",
+            "aligned_docx_path": dataset_dir / f"{book_name}_LineAligned.docx",
+        }
+
     if book:
         src_dir = Path(book)
         if not src_dir.is_absolute():
             src_dir = (ROOT / src_dir).resolve()
         if not src_dir.is_dir():
+            # Also accept --book matching an already-imported Dataset/<book>/ folder
+            imported = ROOT / "Dataset" / book
+            if (imported / "metadata.jsonl").exists():
+                return resolve_paths(book=None, out=str(imported))
             raise SystemExit(f"Error: book folder not found: {src_dir}")
         book_name = src_dir.name
     else:
