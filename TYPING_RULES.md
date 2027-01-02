@@ -29,7 +29,18 @@ Include **all readable regions** on every page and tag each line with a `region`
    - Urdu **Heh Goal** `ہ` (`U+06C1`) & **Do-Chashmi Heh** `ھ` (`U+06BE`) — NOT Arabic `ه` (`U+0647`) / `ة` (`U+0629`)
    - Urdu **Bari Yeh** `ے` (`U+06D2`), **Noon Ghunna** `ں` (`U+06BA`)
    - Avoid unnecessary zero-width non-joiners (ZWNJ); use normal spaces between words.
-3. **Diacritics (*aerab*):** Type only clearly printed *aerab* / *hamza*.
+3. **Diacritics (*aerab* — REQUIRED as printed):**
+   Type **every clearly printed *aerab*** exactly where it appears in the scan — do **not** invent or add unprinted vowel marks:
+   - **Zabar / Fatha** `َ` (`U+064E`) — e.g., `ہَوا`
+   - **Zer / Kasra / Izafat** `ِ` (`U+0650`) — e.g., `اِس`, `دِل`, `کفِ دست`, `شادیِ عام`
+   - **Pesh / Damma** `ُ` (`U+064F`) — e.g., `اُس`, `اُن`, `مُلک`, `تُو`, `مقربُ الملک`
+   - **Tashdid / Shadd** `ّ` (`U+0651`) — e.g., `شدّت`, `مقرّب`, `شوّال`, `تحمّل`, `سدِّ`
+   - **Jazm / Sukun** `ْ` (`U+0652`) — e.g., `الدینْ`
+   - **Tanwin** `ً` (`U+064B`) / `ٌ` (`U+064C`) / `ٍ` (`U+064D`) — e.g., `فوراً`, `مجبوراً`
+   - **Khara Zabar** `ٰ` (`U+0670`) — e.g., `اللّٰہ`, `اعلیٰ`
+   - **Hamza above (izafat)** `ٔ` (`U+0654`) on `ہ` — e.g., `پایۂ`, `دبدبۂ` (or pre-composed `ۂ` `U+06C2` consistently)
+   - Ignore ink specks, paper wormholes, reverse-page bleed-through, and marks belonging to adjacent lines peeking at the top/bottom padding edge.
+   - *(Tip for Task 2 IR: strip *aerab* only during search-index normalization so queries match both with and without diacritics while preserving the exact printed `text`.)*
 4. **Digits & dates:** Preserve Urdu digits (`۰–۹`) as printed (e.g., `۷۹۶ھ`).
 5. **Cramped / margin-wrapped words:** Type the complete word on its logical line and widen the crop box if needed.
 6. **Poetry (`verse`):** Separate two hemistichs on the same visual line with a single space.

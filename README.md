@@ -73,9 +73,9 @@ On first run, it automatically preprocesses, deskews, segments all pages, saves 
 
 ## Workflow Tips (for 5/5 Rubric Scores)
 
-1. Read [TYPING_RULES.md](TYPING_RULES.md) before starting so everyone uses identical Unicode, spelling, digit, and region conventions.
+1. Read [TYPING_RULES.md](TYPING_RULES.md) before starting so everyone uses identical Unicode, **printed *aerab***, spelling, digit, and region conventions.
 2. In **Tab 2 (`Adjust Line Cuts`)**, do a quick pass on each page to fix any merged lines, clipped edge letters, or region tags (`header`, `page_number`, `heading`, `body`, `verse`, `footer`), then click **Save & Re-crop Line PNGs**.
-3. In **Tab 1 (`Type & Proofread`)**, enter your name in the top bar, use an Urdu Phonetic keyboard (`Ctrl+Enter` saves and jumps to the next line), and click **Normalize Urdu** whenever warned about Arabic codepoints.
+3. In **Tab 1 (`Type & Proofread`)**, enter your name in the top bar, use an Urdu Phonetic keyboard (`Ctrl+Enter` saves and jumps to the next line), include **every visibly printed *aerab*** (`َ`, `ِ`, `ُ`, `ّ`, `ْ`, `ً`, `ٰ`, `ٔ`), and click **Normalize Urdu** whenever warned about Arabic codepoints.
 4. Have a **different member** proofread every line against its cropped image and tick **Rev**.
 5. Pick **~20% of pages** (e.g., 4 of 20) in **Tab 3 (`Double-Check`)** for blind second-pass typing to compute real **CER & WER**.
 6. Click **Export CSV & DOCX** to generate your final submission files.
