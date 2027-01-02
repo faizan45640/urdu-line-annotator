@@ -80,9 +80,10 @@ HTML_UI = r"""<!DOCTYPE html>
   .row-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 12px; }
   .warn-box { color: #fde047; font-size: 12px; margin-top: 4px; }
   /* Segmenter canvas */
-  .seg-layout { display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-items: start; }
-  .seg-stage { position: relative; background: #020617; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 82vh; }
-  .seg-stage img { display: block; width: 100%; user-select: none; }
+  .seg-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+  .seg-stage { background: #020617; border: 1px solid var(--border); border-radius: 8px; overflow: auto; max-height: 82vh; }
+  .seg-inner { position: relative; width: 100%; }
+  .seg-inner img { display: block; width: 100%; height: auto; user-select: none; }
   .seg-overlay { position: absolute; inset: 0; }
   .seg-box {
     position: absolute; border: 2px solid rgba(56,189,248,.85); background: rgba(56,189,248,.07);
@@ -152,8 +153,10 @@ HTML_UI = r"""<!DOCTYPE html>
   <section id="panelSeg" class="hidden">
     <div class="seg-layout">
       <div class="seg-stage" id="segStage">
-        <img id="segImg" alt="Deskewed page" />
-        <div class="seg-overlay" id="segOverlay"></div>
+        <div class="seg-inner">
+          <img id="segImg" alt="Deskewed page" />
+          <div class="seg-overlay" id="segOverlay"></div>
+        </div>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Page Line Boxes</h3>
